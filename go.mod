@@ -13,7 +13,7 @@ require (
 	github.com/hamba/cmd/v3 v3.1.3
 	github.com/pion/rtp v1.10.6
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.14.0
+	github.com/urfave/cli/v3 v3.16.0
 	golang.org/x/term v0.49.0
 )
 
