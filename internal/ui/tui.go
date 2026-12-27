@@ -14,6 +14,7 @@ import (
 	"github.com/charmbracelet/bubbles/table"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/charmbracelet/x/ansi"
 )
 
 type state int
@@ -506,14 +507,8 @@ func padAndTrim(value string, width int) string {
 	if width <= 0 {
 		return ""
 	}
-	runes := []rune(value)
-	if len(runes) > width {
-		return string(runes[:width])
-	}
-	if len(runes) < width {
-		return string(runes) + strings.Repeat(" ", width-len(runes))
-	}
-	return value
+	value = ansi.Truncate(value, width, "")
+	return value + strings.Repeat(" ", width-ansi.StringWidth(value))
 }
 
 func columnTitles(columns []table.Column) []string {
