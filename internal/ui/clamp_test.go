@@ -5,8 +5,17 @@ import (
 	"testing"
 
 	"github.com/charmbracelet/bubbles/table"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/stretchr/testify/assert"
 )
+
+func TestSummaryTableAlignsWideDeviceName(t *testing.T) {
+	rows := []table.Row{emptySummaryRow()}
+	rows[0][1] = "猫"
+	rendered := renderSummaryTablePlain(summaryColumns(0, rows), rows)
+	lines := strings.Split(rendered, "\n")
+	assert.Equal(t, lipgloss.Width(lines[0]), lipgloss.Width(lines[3]), "device row must match the border width")
+}
 
 // tableLineWidth returns the number of runes in the first line of rendered output.
 // Box-drawing characters (─, │, ┌, etc.) each occupy one terminal column.
